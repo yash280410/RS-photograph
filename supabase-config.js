@@ -21,7 +21,7 @@ const SUPABASE_URL =
     "https://dazguesfusfmvgfwuqnk.supabase.com";
 
 const SUPABASE_ANON_KEY =
-    "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+    "sb_publishable_oZnvdj_k5vp8_gK_XLh3Lg_a3mgpJ4T";
 
 
 /* ---------------------------------------------------------
