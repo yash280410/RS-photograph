@@ -1265,3 +1265,46 @@ if (bookingForm) {
 
 });
 ```
+/* =====================================================
+   SUPABASE CONNECTION TEST
+===================================================== */
+
+async function testSupabaseConnection() {
+
+    if (!supabaseClient) {
+
+        console.error(
+            "Supabase client was not created."
+        );
+
+        return;
+
+    }
+
+    const { data, error } =
+        await supabaseClient
+            .from("orders")
+            .select("id")
+            .limit(1);
+
+
+    if (error) {
+
+        console.error(
+            "Supabase connection/database error:",
+            error
+        );
+
+        return;
+
+    }
+
+
+    console.log(
+        "RS Photography Supabase connection working.",
+        data
+    );
+}
+
+
+testSupabaseConnection();
