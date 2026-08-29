@@ -1,45 +1,26 @@
-```javascript
-/* =========================================================
+/* =====================================================
    RS PHOTOGRAPHY
-   SUPABASE CONFIGURATION
-========================================================= */
-
-/*
-   IMPORTANT:
-   Replace these two values with the public client
-   credentials from your Supabase project.
-
-   NEVER put:
-   - database password
-   - service_role key
-   - secret key
-
-   in this file.
-*/
+   SUPABASE CONNECTION
+===================================================== */
 
 const SUPABASE_URL =
-    "https://dazguesfusfmvgfwuqnk.supabase.com";
+    "https://dazguesfusfmvgfwuqnk.supabase.co";
 
-const SUPABASE_ANON_KEY =
+const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_oZnvdj_k5vp8_gK_XLh3Lg_a3mgpJ4T";
 
 
-/* ---------------------------------------------------------
+/* =====================================================
    CREATE SUPABASE CLIENT
---------------------------------------------------------- */
+===================================================== */
 
 const supabaseClient =
     window.supabase.createClient(
         SUPABASE_URL,
-        SUPABASE_ANON_KEY
+        SUPABASE_PUBLISHABLE_KEY
     );
 
 
-/* ---------------------------------------------------------
-   CONNECTION TEST
---------------------------------------------------------- */
-
 console.log(
-    "RS Photography: Supabase client initialized."
+    "RS Photography: Supabase connected."
 );
-```
