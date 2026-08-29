@@ -1,14 +1,16 @@
-css
 /* =========================================================
    RS PHOTOGRAPHY
    CUSTOMER WEBSITE
-   COLORFUL PREMIUM STYLE
+   PREMIUM CLASSIC • COLORFUL • RESPONSIVE
 ========================================================= */
 
 
-/* ================= ROOT ================= */
+/* =========================================================
+   ROOT
+========================================================= */
 
 :root {
+
     --pink: #ff4f9a;
     --pink2: #ff82b8;
     --purple: #8b5cf6;
@@ -22,10 +24,16 @@ css
     --text: #29232d;
     --muted: #77717b;
 
-    --border: rgba(42, 28, 45, 0.1);
+    --surface: #ffffff;
+    --surface-soft: #fff7fb;
+
+    --border: rgba(42, 28, 45, 0.10);
 
     --shadow:
         0 20px 60px rgba(72, 27, 65, 0.12);
+
+    --shadow-soft:
+        0 12px 40px rgba(72, 27, 65, 0.08);
 
     --radius: 24px;
 
@@ -43,7 +51,9 @@ css
 }
 
 
-/* ================= RESET ================= */
+/* =========================================================
+   RESET
+========================================================= */
 
 * {
     margin: 0;
@@ -61,13 +71,40 @@ html {
 body {
     min-height: 100vh;
 
-    background: var(--bg);
     color: var(--text);
 
     font-family: var(--font-body);
+
     line-height: 1.6;
 
     overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 8% 5%,
+            rgba(255, 79, 154, 0.10),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 92% 12%,
+            rgba(139, 92, 246, 0.09),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 95%,
+            rgba(56, 189, 248, 0.07),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #fffafd 0%,
+            #fff7fb 38%,
+            #f9f4ff 72%,
+            #f5fbff 100%
+        );
 
     transition:
         background 0.35s ease,
@@ -121,6 +158,8 @@ ul {
 
 
 .section {
+    position: relative;
+
     padding: 110px 0;
 }
 
@@ -137,14 +176,22 @@ ul {
     z-index: 99999;
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
+
     justify-content: center;
 
     gap: 18px;
 
-    background: var(--bg);
+    background:
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #fff7fb 55%,
+            #f7f0ff
+        );
 
     transition:
         opacity 0.45s ease,
@@ -154,7 +201,9 @@ ul {
 
 .loader.hide {
     opacity: 0;
+
     visibility: hidden;
+
     pointer-events: none;
 }
 
@@ -164,9 +213,10 @@ ul {
     height: 48px;
 
     border: 3px solid
-        rgba(255, 79, 154, 0.2);
+        rgba(255, 79, 154, 0.18);
 
     border-top-color: var(--pink);
+
     border-right-color: var(--purple);
 
     border-radius: 50%;
@@ -200,7 +250,6 @@ ul {
    HEADER
 ========================================================= */
 
-
 .header {
     position: fixed;
 
@@ -210,19 +259,23 @@ ul {
 
     z-index: 1000;
 
-    
+    padding: 16px 0;
 
     transition:
         transform 0.3s ease,
         background 0.3s ease,
-        box-shadow 0.3s ease;
+        box-shadow 0.3s ease,
+        padding 0.3s ease;
 }
-.header.header-hidden{
+
+
+.header.header-hidden {
     transform: translateY(-100%);
 }
 
+
 .header.scrolled {
-    padding: 12px 0;
+    padding: 11px 0;
 
     background:
         rgba(255, 255, 255, 0.84);
@@ -232,6 +285,8 @@ ul {
         rgba(50, 20, 50, 0.08);
 
     backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
 }
 
 
@@ -239,13 +294,16 @@ ul {
     display: flex;
 
     align-items: center;
+
     justify-content: space-between;
 
     gap: 25px;
 }
 
 
-/* ================= LOGO ================= */
+/* =========================================================
+   LOGO
+========================================================= */
 
 .logo {
     display: inline-flex;
@@ -277,7 +335,9 @@ ul {
 }
 
 
-/* ================= NAV LINKS ================= */
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
 
 .nav-links {
     display: flex;
@@ -319,7 +379,8 @@ ul {
         linear-gradient(
             90deg,
             var(--pink),
-            var(--purple)
+            var(--purple),
+            var(--blue)
         );
 
     transition:
@@ -339,7 +400,9 @@ ul {
 }
 
 
-/* ================= NAV ACTIONS ================= */
+/* =========================================================
+   NAV ACTIONS
+========================================================= */
 
 .nav-actions {
     display: flex;
@@ -359,17 +422,19 @@ ul {
 
     border-radius: 50%;
 
-    background:
-        rgba(255, 255, 255, 0.65);
+    display: grid;
+
+    place-items: center;
 
     color: var(--text);
 
-    display: grid;
-    place-items: center;
+    background:
+        rgba(255, 255, 255, 0.68);
 
     transition:
         transform 0.25s ease,
-        background 0.25s ease;
+        background 0.25s ease,
+        border 0.25s ease;
 }
 
 
@@ -389,6 +454,7 @@ ul {
     color: #ffffff;
 
     font-size: 12px;
+
     font-weight: 600;
 
     background:
@@ -422,7 +488,9 @@ ul {
 }
 
 
-/* ================= MOBILE MENU ================= */
+/* =========================================================
+   MOBILE MENU
+========================================================= */
 
 .mobile-menu {
     display: none;
@@ -437,6 +505,8 @@ ul {
     position: relative;
 
     min-height: 100vh;
+
+    min-height: 100svh;
 
     display: flex;
 
@@ -477,9 +547,9 @@ ul {
     background:
         linear-gradient(
             110deg,
-            rgba(20, 8, 27, 0.82),
-            rgba(91, 19, 80, 0.48),
-            rgba(255, 79, 154, 0.18)
+            rgba(20, 8, 27, 0.86),
+            rgba(91, 19, 80, 0.52),
+            rgba(255, 79, 154, 0.20)
         );
 }
 
@@ -489,18 +559,18 @@ ul {
 
     position: absolute;
 
-    width: 450px;
-    height: 450px;
+    width: 480px;
+    height: 480px;
 
-    right: -150px;
-    top: 15%;
+    right: -170px;
+    top: 12%;
 
     border-radius: 50%;
 
     background:
         radial-gradient(
             circle,
-            rgba(255, 79, 154, 0.35),
+            rgba(255, 79, 154, 0.36),
             transparent 70%
         );
 
@@ -511,9 +581,13 @@ ul {
 
 
 .hero-content {
-    padding-top: 90px;
+    position: relative;
+
+    z-index: 2;
 
     max-width: 800px;
+
+    padding-top: 90px;
 }
 
 
@@ -597,6 +671,7 @@ ul {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     min-height: 50px;
@@ -652,17 +727,25 @@ ul {
         rgba(255, 255, 255, 0.4);
 
     background:
-        rgba(255, 255, 255, 0.1);
+        rgba(255, 255, 255, 0.10);
 
     backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
 }
 
+
+/* =========================================================
+   SCROLL INDICATOR
+========================================================= */
 
 .scroll-down {
     position: absolute;
 
     left: 50%;
     bottom: 28px;
+
+    z-index: 3;
 
     transform: translateX(-50%);
 
@@ -708,6 +791,7 @@ ul {
     top: 7px;
 
     border-right: 1px solid white;
+
     border-bottom: 1px solid white;
 
     transform:
@@ -785,11 +869,82 @@ ul {
 
 
 /* =========================================================
+   PREMIUM AMBIENT GLOW
+========================================================= */
+
+.about::before,
+.gallery::before,
+.booking::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 79, 154, 0.10),
+            transparent 70%
+        );
+
+    filter: blur(35px);
+
+    pointer-events: none;
+
+    opacity: 0.9;
+}
+
+
+.about::before {
+    top: -130px;
+    right: -80px;
+}
+
+
+.gallery::before {
+    bottom: -130px;
+    left: -100px;
+}
+
+
+.booking::before {
+    top: -110px;
+    right: -100px;
+}
+
+
+/* =========================================================
    ABOUT
 ========================================================= */
 
 .about {
-    background: #ffffff;
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 0% 20%,
+            rgba(255, 79, 154, 0.08),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 100% 80%,
+            rgba(139, 92, 246, 0.07),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #fff9fc 55%,
+            #faf7ff
+        );
 }
 
 
@@ -894,6 +1049,10 @@ ul {
             #fff0f7,
             #f5efff
         );
+
+    box-shadow:
+        0 8px 30px
+        rgba(72, 27, 65, 0.05);
 }
 
 
@@ -927,11 +1086,29 @@ ul {
     overflow: hidden;
 
     background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 79, 154, 0.15),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(139, 92, 246, 0.13),
+            transparent 27%
+        ),
+
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(56, 189, 248, 0.10),
+            transparent 30%
+        ),
+
         linear-gradient(
             135deg,
-            #fff3f9,
-            #f7f0ff 55%,
-            #eef9ff
+            #fff4f9 0%,
+            #f8f1ff 48%,
+            #effaff 100%
         );
 }
 
@@ -941,18 +1118,24 @@ ul {
 
     position: absolute;
 
-    width: 350px;
-    height: 350px;
+    width: 380px;
+    height: 380px;
 
-    left: -150px;
-    top: 20%;
+    left: -180px;
+    top: 15%;
 
     border-radius: 50%;
 
     background:
-        rgba(255, 79, 154, 0.14);
+        radial-gradient(
+            circle,
+            rgba(255, 79, 154, 0.16),
+            transparent 70%
+        );
 
-    filter: blur(80px);
+    filter: blur(60px);
+
+    pointer-events: none;
 }
 
 
@@ -978,17 +1161,19 @@ ul {
     border-radius: var(--radius);
 
     background:
-        rgba(255, 255, 255, 0.7);
+        rgba(255, 255, 255, 0.72);
 
     border:
         1px solid
-        rgba(255, 255, 255, 0.8);
+        rgba(255, 255, 255, 0.85);
 
     box-shadow:
         0 15px 50px
         rgba(75, 35, 80, 0.08);
 
     backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
 
     overflow: hidden;
 
@@ -1012,15 +1197,15 @@ ul {
 
     position: absolute;
 
-    width: 110px;
-    height: 110px;
+    width: 120px;
+    height: 120px;
 
-    right: -35px;
-    bottom: -35px;
+    right: -40px;
+    bottom: -40px;
 
     border-radius: 50%;
 
-    opacity: 0.2;
+    opacity: 0.18;
 
     filter: blur(5px);
 }
@@ -1051,6 +1236,7 @@ ul {
     height: 58px;
 
     display: grid;
+
     place-items: center;
 
     margin-bottom: 20px;
@@ -1115,7 +1301,29 @@ ul {
 ========================================================= */
 
 .gallery {
-    background: #ffffff;
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(139, 92, 246, 0.08),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 10% 85%,
+            rgba(255, 79, 154, 0.07),
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #fffafd,
+            #f9f6ff
+        );
 }
 
 
@@ -1123,6 +1331,7 @@ ul {
     display: flex;
 
     align-items: end;
+
     justify-content: space-between;
 
     gap: 30px;
@@ -1152,7 +1361,7 @@ ul {
 
     border-radius: 999px;
 
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.85);
 
     color: var(--muted);
 
@@ -1161,7 +1370,13 @@ ul {
     transition:
         background 0.25s ease,
         color 0.25s ease,
-        border 0.25s ease;
+        border 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.filter:hover {
+    transform: translateY(-2px);
 }
 
 
@@ -1245,12 +1460,13 @@ ul {
     height: 72px;
 
     display: grid;
+
     place-items: center;
 
     border-radius: 50%;
 
     background:
-        rgba(255, 255, 255, 0.9);
+        rgba(255, 255, 255, 0.92);
 
     color: var(--pink);
 
@@ -1296,15 +1512,31 @@ ul {
 ========================================================= */
 
 .films {
+    position: relative;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
     background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 79, 154, 0.14),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(139, 92, 246, 0.15),
+            transparent 30%
+        ),
+
         linear-gradient(
             135deg,
             #211528,
-            #351c3c,
+            #351c3c 48%,
             #17152d
         );
-
-    color: #ffffff;
 }
 
 
@@ -1336,7 +1568,7 @@ ul {
 
     box-shadow:
         0 20px 50px
-        rgba(0, 0, 0, 0.3);
+        rgba(0, 0, 0, 0.30);
 }
 
 
@@ -1385,6 +1617,7 @@ ul {
     height: 65px;
 
     display: grid;
+
     place-items: center;
 
     padding-left: 3px;
@@ -1400,6 +1633,8 @@ ul {
         rgba(255, 79, 154, 0.75);
 
     backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
 
     transition:
         transform 0.25s ease,
@@ -1450,16 +1685,43 @@ ul {
 ========================================================= */
 
 .booking {
+    position: relative;
+
+    overflow: hidden;
+
     background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(255, 79, 154, 0.18),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(139, 92, 246, 0.15),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(56, 189, 248, 0.07),
+            transparent 35%
+        ),
+
         linear-gradient(
             135deg,
-            #fff1f8,
-            #f5efff
+            #fff0f7,
+            #f6efff 52%,
+            #eef9ff
         );
 }
 
 
 .booking-box {
+    position: relative;
+
+    z-index: 2;
+
     display: grid;
 
     grid-template-columns:
@@ -1473,14 +1735,17 @@ ul {
     border-radius: 35px;
 
     background:
-        rgba(255, 255, 255, 0.75);
+        rgba(255, 255, 255, 0.76);
 
     border:
-        1px solid #ffffff;
+        1px solid
+        rgba(255, 255, 255, 0.9);
 
     box-shadow: var(--shadow);
 
     backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
 }
 
 
@@ -1538,7 +1803,9 @@ ul {
 }
 
 
-/* ================= FORM ================= */
+/* =========================================================
+   BOOKING FORM
+========================================================= */
 
 .booking-form {
     display: flex;
@@ -1582,7 +1849,8 @@ ul {
 .field textarea {
     width: 100%;
 
-    border: 1px solid
+    border:
+        1px solid
         rgba(50, 30, 55, 0.12);
 
     border-radius: 14px;
@@ -1594,11 +1862,12 @@ ul {
     color: var(--text);
 
     background:
-        rgba(255, 255, 255, 0.85);
+        rgba(255, 255, 255, 0.88);
 
     transition:
         border 0.25s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
 
 
@@ -1609,14 +1878,22 @@ ul {
 }
 
 
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #aaa2ab;
+}
+
+
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
     border-color: var(--pink);
 
+    background: #ffffff;
+
     box-shadow:
         0 0 0 4px
-        rgba(255, 79, 154, 0.1);
+        rgba(255, 79, 154, 0.10);
 }
 
 
@@ -1651,9 +1928,25 @@ ul {
 ========================================================= */
 
 .contact {
-    background: #ffffff;
+    position: relative;
+
+    overflow: hidden;
 
     text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 79, 154, 0.07),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #fffafd,
+            #f9f6ff
+        );
 }
 
 
@@ -1675,7 +1968,9 @@ ul {
 
     border-radius: 999px;
 
-    border: 1px solid var(--border);
+    border:
+        1px solid
+        var(--border);
 
     background: #ffffff;
 
@@ -1717,6 +2012,14 @@ ul {
     color: var(--muted);
 
     font-size: 13px;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.contact-details a:hover {
+    color: var(--pink);
 }
 
 
@@ -1725,13 +2028,22 @@ ul {
 ========================================================= */
 
 .footer {
+    position: relative;
+
     padding: 30px 0;
 
     background:
+        radial-gradient(
+            circle at 80% 0%,
+            rgba(139, 92, 246, 0.15),
+            transparent 30%
+        ),
+
         linear-gradient(
             135deg,
             #1d1521,
-            #28152e
+            #28152e,
+            #151525
         );
 
     color: #ffffff;
@@ -1742,6 +2054,7 @@ ul {
     display: flex;
 
     align-items: center;
+
     justify-content: space-between;
 
     gap: 25px;
@@ -1777,6 +2090,7 @@ ul {
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     padding: 40px;
@@ -1785,6 +2099,7 @@ ul {
         rgba(15, 8, 20, 0.94);
 
     opacity: 0;
+
     visibility: hidden;
 
     pointer-events: none;
@@ -1797,6 +2112,7 @@ ul {
 
 .lightbox.open {
     opacity: 1;
+
     visibility: visible;
 
     pointer-events: auto;
@@ -1805,7 +2121,9 @@ ul {
 
 .lightbox img {
     width: auto;
+
     max-width: 90vw;
+
     max-height: 85vh;
 
     object-fit: contain;
@@ -1829,9 +2147,11 @@ ul {
     height: 48px;
 
     display: grid;
+
     place-items: center;
 
-    border: 1px solid
+    border:
+        1px solid
         rgba(255, 255, 255, 0.25);
 
     border-radius: 50%;
@@ -1842,28 +2162,37 @@ ul {
         rgba(255, 255, 255, 0.08);
 
     font-size: 27px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
 }
 
 
 .lightbox-close {
     top: 25px;
+
     right: 25px;
 }
 
 
 .lightbox-prev {
     left: 25px;
+
     top: 50%;
 
-    transform: translateY(-50%);
+    transform:
+        translateY(-50%);
 }
 
 
 .lightbox-next {
     right: 25px;
+
     top: 50%;
 
-    transform: translateY(-50%);
+    transform:
+        translateY(-50%);
 }
 
 
@@ -1871,6 +2200,20 @@ ul {
 .lightbox-prev:hover,
 .lightbox-next:hover {
     background: var(--pink);
+}
+
+
+.lightbox-prev:hover {
+    transform:
+        translateY(-50%)
+        scale(1.05);
+}
+
+
+.lightbox-next:hover {
+    transform:
+        translateY(-50%)
+        scale(1.05);
 }
 
 
@@ -1882,11 +2225,13 @@ ul {
     position: fixed;
 
     right: 22px;
+
     bottom: 22px;
 
     z-index: 900;
 
     width: 46px;
+
     height: 46px;
 
     border: 0;
@@ -1904,12 +2249,14 @@ ul {
 
     box-shadow:
         0 10px 30px
-        rgba(255, 79, 154, 0.3);
+        rgba(255, 79, 154, 0.30);
 
     opacity: 0;
+
     visibility: hidden;
 
-    transform: translateY(15px);
+    transform:
+        translateY(15px);
 
     transition:
         opacity 0.25s ease,
@@ -1920,9 +2267,11 @@ ul {
 
 .top-btn.show {
     opacity: 1;
+
     visibility: visible;
 
-    transform: translateY(0);
+    transform:
+        translateY(0);
 }
 
 
@@ -1931,26 +2280,57 @@ ul {
 ========================================================= */
 
 body.dark {
-    --bg: #100c13;
+
+    --bg: #0d0911;
+
     --white: #19131c;
 
     --text: #f8edf7;
+
     --muted: #aaa0ac;
 
+    --surface: #151019;
+
+    --surface-soft: #18111b;
+
     --border:
-        rgba(255, 255, 255, 0.1);
-}
+        rgba(255, 255, 255, 0.10);
 
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 79, 154, 0.10),
+            transparent 28%
+        ),
 
-body.dark {
-    background: var(--bg);
-    color: var(--text);
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(139, 92, 246, 0.10),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(56, 189, 248, 0.06),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #0d0911,
+            #120c18 50%,
+            #0b1118
+        );
 }
 
 
 body.dark .header.scrolled {
     background:
         rgba(18, 13, 22, 0.88);
+
+    box-shadow:
+        0 8px 35px
+        rgba(0, 0, 0, 0.28);
 }
 
 
@@ -1962,86 +2342,183 @@ body.dark .nav-links a {
 
 body.dark .theme-btn,
 body.dark .menu-btn {
+
     color: var(--text);
 
     background:
         rgba(255, 255, 255, 0.06);
+
+    border-color:
+        rgba(255, 255, 255, 0.10);
 }
 
 
-body.dark .about,
+body.dark .theme-btn:hover,
+body.dark .menu-btn:hover {
+    background:
+        rgba(255, 255, 255, 0.10);
+}
+
+
+body.dark .about {
+
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(139, 92, 246, 0.08),
+            transparent 28%
+        ),
+
+        linear-gradient(
+            135deg,
+            #100b13,
+            #130d18,
+            #0d1118
+        );
+}
+
+
 body.dark .gallery,
 body.dark .contact {
-    background: #100c13;
+
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(139, 92, 246, 0.08),
+            transparent 28%
+        ),
+
+        linear-gradient(
+            135deg,
+            #100b13,
+            #130d18,
+            #0d1118
+        );
 }
 
 
 body.dark .services {
+
     background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 79, 154, 0.10),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(139, 92, 246, 0.12),
+            transparent 28%
+        ),
+
         linear-gradient(
             135deg,
-            #1a1019,
-            #171125,
-            #0e1921
+            #171019,
+            #151023,
+            #0d171d
         );
 }
 
 
 body.dark .service-card {
+
     background:
         rgba(255, 255, 255, 0.05);
 
     border-color:
         rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 18px 50px
+        rgba(0, 0, 0, 0.20);
 }
 
 
 body.dark .service-icon {
+
     background:
         rgba(255, 255, 255, 0.08);
 }
 
 
 body.dark .filter {
+
     color: var(--muted);
 
     background:
         rgba(255, 255, 255, 0.04);
 
     border-color:
-        rgba(255, 255, 255, 0.1);
+        rgba(255, 255, 255, 0.10);
+}
+
+
+body.dark .stat {
+
+    background:
+        rgba(255, 255, 255, 0.05);
 }
 
 
 body.dark .booking {
+
     background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 79, 154, 0.12),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(139, 92, 246, 0.12),
+            transparent 30%
+        ),
+
         linear-gradient(
             135deg,
-            #1c111b,
-            #171126
+            #180e18,
+            #151022,
+            #0d151b
         );
 }
 
 
 body.dark .booking-box {
+
     background:
         rgba(255, 255, 255, 0.05);
 
     border-color:
         rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0, 0, 0, 0.25);
 }
 
 
 body.dark .field input,
 body.dark .field select,
 body.dark .field textarea {
+
     color: var(--text);
 
     background:
         rgba(255, 255, 255, 0.05);
 
     border-color:
-        rgba(255, 255, 255, 0.1);
+        rgba(255, 255, 255, 0.10);
+}
+
+
+body.dark .field input:focus,
+body.dark .field select:focus,
+body.dark .field textarea:focus {
+
+    background:
+        rgba(255, 255, 255, 0.08);
 }
 
 
@@ -2050,14 +2527,30 @@ body.dark .field label {
 }
 
 
-body.dark .stat {
+body.dark .mobile-menu {
+
     background:
-        rgba(255, 255, 255, 0.05);
+        rgba(20, 14, 24, 0.96);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+}
+
+
+body.dark .mobile-menu a {
+    color: var(--text);
+}
+
+
+body.dark .mobile-menu a:hover {
+    background:
+        rgba(255, 79, 154, 0.10);
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE — TABLET
 ========================================================= */
 
 @media (max-width: 1000px) {
@@ -2093,9 +2586,14 @@ body.dark .stat {
 }
 
 
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
 @media (max-width: 760px) {
 
     .container {
+
         width:
             min(
                 calc(100% - 28px),
@@ -2121,6 +2619,7 @@ body.dark .stat {
 
     .logo img {
         width: 40px;
+
         height: 40px;
     }
 
@@ -2130,12 +2629,16 @@ body.dark .stat {
     }
 
 
+    /* ---------------- MOBILE MENU ---------------- */
+
     .mobile-menu {
+
         position: absolute;
 
         top: 100%;
 
         left: 14px;
+
         right: 14px;
 
         display: flex;
@@ -2149,14 +2652,24 @@ body.dark .stat {
         background:
             rgba(255, 255, 255, 0.95);
 
+        border:
+            1px solid
+            rgba(255, 255, 255, 0.8);
+
         box-shadow: var(--shadow);
 
         backdrop-filter: blur(18px);
 
+        -webkit-backdrop-filter: blur(18px);
+
         opacity: 0;
+
         visibility: hidden;
 
-        transform: translateY(-10px);
+        pointer-events: none;
+
+        transform:
+            translateY(-10px);
 
         transition:
             opacity 0.25s ease,
@@ -2166,29 +2679,42 @@ body.dark .stat {
 
 
     .mobile-menu.open {
+
         opacity: 1;
 
         visibility: visible;
 
-        transform: translateY(0);
+        pointer-events: auto;
+
+        transform:
+            translateY(0);
     }
 
 
     .mobile-menu a {
+
         padding: 13px 15px;
 
         border-radius: 12px;
 
         font-size: 13px;
+
+        transition:
+            background 0.2s ease,
+            color 0.2s ease;
     }
 
 
     .mobile-menu a:hover {
+
         color: var(--pink);
 
-        background: #fff0f7;
+        background:
+            #fff0f7;
     }
 
+
+    /* ---------------- HERO ---------------- */
 
     .hero {
         min-height: 100svh;
@@ -2201,6 +2727,7 @@ body.dark .stat {
 
 
     .hero h1 {
+
         font-size:
             clamp(
                 52px,
@@ -2218,13 +2745,22 @@ body.dark .stat {
 
 
     .hero-buttons {
+
         flex-direction: column;
 
         align-items: flex-start;
     }
 
 
+    .scroll-down {
+        bottom: 20px;
+    }
+
+
+    /* ---------------- ABOUT ---------------- */
+
     .about-grid {
+
         grid-template-columns: 1fr;
 
         gap: 40px;
@@ -2232,12 +2768,16 @@ body.dark .stat {
 
 
     .stats {
+
         grid-template-columns:
             repeat(3, 1fr);
     }
 
 
+    /* ---------------- GALLERY ---------------- */
+
     .gallery-heading {
+
         align-items: flex-start;
 
         flex-direction: column;
@@ -2245,6 +2785,7 @@ body.dark .stat {
 
 
     .gallery-grid {
+
         grid-template-columns:
             repeat(2, 1fr);
 
@@ -2253,6 +2794,7 @@ body.dark .stat {
 
 
     .gallery-item {
+
         min-height: 210px;
 
         border-radius: 15px;
@@ -2260,22 +2802,30 @@ body.dark .stat {
 
 
     .gallery-item img {
+
         min-height: 210px;
     }
 
 
     .gallery-item:nth-child(1),
     .gallery-item:nth-child(6) {
+
         grid-row: span 1;
     }
 
 
+    /* ---------------- VIDEOS ---------------- */
+
     .video-grid {
+
         grid-template-columns: 1fr;
     }
 
 
+    /* ---------------- BOOKING ---------------- */
+
     .booking-box {
+
         padding: 30px 20px;
 
         border-radius: 25px;
@@ -2283,11 +2833,15 @@ body.dark .stat {
 
 
     .form-row {
+
         grid-template-columns: 1fr;
     }
 
 
+    /* ---------------- FOOTER ---------------- */
+
     .footer-inner {
+
         flex-direction: column;
 
         align-items: flex-start;
@@ -2295,6 +2849,10 @@ body.dark .stat {
 
 }
 
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+========================================================= */
 
 @media (max-width: 480px) {
 
@@ -2310,7 +2868,9 @@ body.dark .stat {
 
     .theme-btn,
     .menu-btn {
+
         width: 38px;
+
         height: 38px;
     }
 
@@ -2384,6 +2944,13 @@ body.dark .stat {
         right: 10px;
     }
 
+
+    .lightbox-close {
+        top: 15px;
+
+        right: 15px;
+    }
+
 }
 
 
@@ -2392,7 +2959,9 @@ body.dark .stat {
 ========================================================= */
 
 :focus-visible {
-    outline: 3px solid
+
+    outline:
+        3px solid
         rgba(255, 79, 154, 0.45);
 
     outline-offset: 3px;
@@ -2405,10 +2974,14 @@ body.dark .stat {
 
 @media (prefers-reduced-motion: reduce) {
 
+    html {
+        scroll-behavior: auto;
+    }
+
+
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
 
         animation-duration:
             0.01ms !important;
@@ -2421,4 +2994,3 @@ body.dark .stat {
     }
 
 }
-
