@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +7,7 @@
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
 
     <meta
@@ -21,9 +20,16 @@
         content="#ff4f9a"
     >
 
+    <meta
+        name="format-detection"
+        content="telephone=no"
+    >
+
     <title>RS Photography | Visual Artist & Storyteller</title>
 
+
     <!-- GOOGLE FONTS -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link
@@ -37,8 +43,13 @@
         rel="stylesheet"
     >
 
+
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
 
 </head>
 
@@ -47,29 +58,28 @@
 
 
 <!-- ======================================================
-     SIMPLE LOADING SCREEN
-======================================================= -->
-
-
-
-<!-- ======================================================
      HEADER
-======================================================= -->
+====================================================== -->
 
-<header class="header" id="header">
+<header
+    class="header"
+    id="header"
+>
 
     <div class="container nav">
+
 
         <!-- LOGO -->
 
         <a
             href="#home"
             class="logo"
+            aria-label="RS Photography Home"
         >
 
             <img
                 src="images/logo.jpg"
-                alt="RS Photography"
+                alt="RS Photography Logo"
             >
 
             <span>
@@ -79,30 +89,50 @@
         </a>
 
 
-        <!-- DESKTOP MENU -->
+        <!-- DESKTOP NAVIGATION -->
 
-        <nav class="nav-links">
+        <nav
+            class="nav-links"
+            aria-label="Desktop navigation"
+        >
 
-            <a href="#home">Home</a>
+            <a href="#home">
+                Home
+            </a>
 
-            <a href="#about">About</a>
+            <a href="#about">
+                About
+            </a>
 
-            <a href="#services">Services</a>
+            <a href="#services">
+                Services
+            </a>
 
-            <a href="#gallery">Gallery</a>
+            <a href="#gallery">
+                Gallery
+            </a>
 
-            <a href="#films">Films</a>
+            <a href="#films">
+                Films
+            </a>
 
-            <a href="#booking">Booking</a>
+            <a href="#booking">
+                Booking
+            </a>
 
-            <a href="#contact">Contact</a>
+            <a href="#contact">
+                Contact
+            </a>
 
         </nav>
 
 
-        <!-- ACTIONS -->
+        <!-- NAVIGATION ACTIONS -->
 
         <div class="nav-actions">
+
+
+            <!-- THEME -->
 
             <button
                 class="theme-btn"
@@ -113,6 +143,9 @@
                 ☾
             </button>
 
+
+            <!-- BOOK -->
+
             <a
                 href="#booking"
                 class="book-btn-red"
@@ -120,12 +153,16 @@
                 Book Now
             </a>
 
+
+            <!-- MOBILE MENU -->
+
             <button
                 class="menu-btn"
                 id="menuBtn"
                 type="button"
-                aria-label="Open menu"
+                aria-label="Open navigation menu"
                 aria-expanded="false"
+                aria-controls="mobileMenu"
             >
                 ☰
             </button>
@@ -135,53 +172,73 @@
     </div>
 
 
-    <!-- MOBILE MENU -->
+    <!-- ==================================================
+         MOBILE MENU
+    =================================================== -->
 
-    <div
+    <nav
         class="mobile-menu"
         id="mobileMenu"
+        aria-label="Mobile navigation"
     >
 
-        <a href="#home">Home</a>
+        <a href="#home">
+            Home
+        </a>
 
-        <a href="#about">About</a>
+        <a href="#about">
+            About
+        </a>
 
-        <a href="#services">Services</a>
+        <a href="#services">
+            Services
+        </a>
 
-        <a href="#gallery">Gallery</a>
+        <a href="#gallery">
+            Gallery
+        </a>
 
-        <a href="#films">Films</a>
+        <a href="#films">
+            Films
+        </a>
 
-        <a href="#booking">Booking</a>
+        <a href="#booking">
+            Booking
+        </a>
 
-        <a href="#contact">Contact</a>
+        <a href="#contact">
+            Contact
+        </a>
 
-    </div>
+    </nav>
 
 </header>
 
 
+
 <!-- ======================================================
      MAIN
-======================================================= -->
+====================================================== -->
 
 <main>
 
 
 <!-- ======================================================
      HERO
-======================================================= -->
+====================================================== -->
 
 <section
     class="hero"
     id="home"
 >
 
+
     <div class="hero-image">
 
         <img
             src="images/Photo1.jpg"
             alt="RS Photography"
+            fetchpriority="high"
         >
 
     </div>
@@ -192,23 +249,34 @@
 
     <div class="container hero-content">
 
+
         <p class="eyebrow">
             VISUAL ARTIST • STORYTELLER
         </p>
 
+
         <h1>
+
             Moments
-            <span>Worth Remembering.</span>
+
+            <span>
+                Worth Remembering.
+            </span>
+
         </h1>
 
+
         <p class="hero-text">
+
             Weddings, pre-weddings, portraits and cinematic
             films crafted to preserve your most meaningful
             memories.
+
         </p>
 
 
         <div class="hero-buttons">
+
 
             <a
                 href="#gallery"
@@ -216,6 +284,7 @@
             >
                 Explore Gallery
             </a>
+
 
             <a
                 href="#booking"
@@ -233,16 +302,20 @@
         href="#about"
         class="scroll-down"
     >
+
         <span></span>
+
         Scroll to explore
+
     </a>
 
 </section>
 
 
+
 <!-- ======================================================
      ABOUT
-======================================================= -->
+====================================================== -->
 
 <section
     class="section about"
@@ -251,6 +324,7 @@
 
     <div class="container">
 
+
         <div class="section-heading">
 
             <p class="eyebrow">
@@ -258,8 +332,13 @@
             </p>
 
             <h2>
+
                 Every picture
-                <span>has a story.</span>
+
+                <span>
+                    has a story.
+                </span>
+
             </h2>
 
         </div>
@@ -281,14 +360,17 @@
 
             <div class="about-content">
 
+
                 <h3>
                     More than just a photograph.
                 </h3>
+
 
                 <p>
                     A photograph should bring back the feeling
                     of the moment, not simply show what happened.
                 </p>
+
 
                 <p>
                     RS Photography specialises in weddings,
@@ -300,20 +382,45 @@
 
                 <div class="stats">
 
-                    <div class="stat">
-                        <strong>9+</strong>
-                        <span>Years Experience</span>
-                    </div>
 
                     <div class="stat">
-                        <strong>1000+</strong>
-                        <span>Stories Captured</span>
+
+                        <strong>
+                            9+
+                        </strong>
+
+                        <span>
+                            Years Experience
+                        </span>
+
                     </div>
 
+
                     <div class="stat">
-                        <strong>∞</strong>
-                        <span>Memories</span>
+
+                        <strong>
+                            1000+
+                        </strong>
+
+                        <span>
+                            Stories Captured
+                        </span>
+
                     </div>
+
+
+                    <div class="stat">
+
+                        <strong>
+                            ∞
+                        </strong>
+
+                        <span>
+                            Memories
+                        </span>
+
+                    </div>
+
 
                 </div>
 
@@ -326,9 +433,10 @@
 </section>
 
 
+
 <!-- ======================================================
      SERVICES
-======================================================= -->
+====================================================== -->
 
 <section
     class="section services"
@@ -337,6 +445,7 @@
 
     <div class="container">
 
+
         <div class="section-heading center">
 
             <p class="eyebrow">
@@ -344,8 +453,13 @@
             </p>
 
             <h2>
+
                 Created with
-                <span>emotion.</span>
+
+                <span>
+                    emotion.
+                </span>
+
             </h2>
 
         </div>
@@ -360,7 +474,9 @@
                     📸
                 </div>
 
-                <small>01</small>
+                <small>
+                    01
+                </small>
 
                 <h3>
                     Wedding Photography
@@ -384,7 +500,9 @@
                     💍
                 </div>
 
-                <small>02</small>
+                <small>
+                    02
+                </small>
 
                 <h3>
                     Pre-Wedding
@@ -408,7 +526,9 @@
                     ✨
                 </div>
 
-                <small>03</small>
+                <small>
+                    03
+                </small>
 
                 <h3>
                     Portraits
@@ -432,7 +552,9 @@
                     🎬
                 </div>
 
-                <small>04</small>
+                <small>
+                    04
+                </small>
 
                 <h3>
                     Cinematic Films
@@ -457,9 +579,10 @@
 </section>
 
 
+
 <!-- ======================================================
      GALLERY
-======================================================= -->
+====================================================== -->
 
 <section
     class="section gallery"
@@ -471,6 +594,7 @@
 
         <div class="gallery-heading">
 
+
             <div class="section-heading">
 
                 <p class="eyebrow">
@@ -478,14 +602,23 @@
                 </p>
 
                 <h2>
+
                     Stories in
-                    <span>frames.</span>
+
+                    <span>
+                        frames.
+                    </span>
+
                 </h2>
 
             </div>
 
 
-            <div class="gallery-filters">
+            <div
+                class="gallery-filters"
+                role="group"
+                aria-label="Gallery filters"
+            >
 
                 <button
                     class="filter active"
@@ -495,6 +628,7 @@
                     All
                 </button>
 
+
                 <button
                     class="filter"
                     data-filter="wedding"
@@ -503,6 +637,7 @@
                     Weddings
                 </button>
 
+
                 <button
                     class="filter"
                     data-filter="prewedding"
@@ -510,6 +645,7 @@
                 >
                     Pre-Wedding
                 </button>
+
 
                 <button
                     class="filter"
@@ -524,10 +660,9 @@
         </div>
 
 
+
         <div class="gallery-grid">
 
-
-            <!-- PHOTO 1 -->
 
             <figure
                 class="gallery-item wedding"
@@ -543,8 +678,6 @@
             </figure>
 
 
-            <!-- PHOTO 2 -->
-
             <figure
                 class="gallery-item prewedding"
                 data-category="prewedding"
@@ -558,8 +691,6 @@
 
             </figure>
 
-
-            <!-- PHOTO 3 -->
 
             <figure
                 class="gallery-item portrait"
@@ -575,8 +706,6 @@
             </figure>
 
 
-            <!-- PHOTO 4 -->
-
             <figure
                 class="gallery-item wedding"
                 data-category="wedding"
@@ -590,8 +719,6 @@
 
             </figure>
 
-
-            <!-- PHOTO 5 -->
 
             <figure
                 class="gallery-item prewedding"
@@ -607,8 +734,6 @@
             </figure>
 
 
-            <!-- PHOTO 6 -->
-
             <figure
                 class="gallery-item portrait"
                 data-category="portrait"
@@ -622,8 +747,6 @@
 
             </figure>
 
-
-            <!-- PHOTO 7 -->
 
             <figure
                 class="gallery-item wedding"
@@ -639,8 +762,6 @@
             </figure>
 
 
-            <!-- PHOTO 8 -->
-
             <figure
                 class="gallery-item prewedding"
                 data-category="prewedding"
@@ -655,8 +776,6 @@
             </figure>
 
 
-            <!-- PHOTO 9 -->
-
             <figure
                 class="gallery-item portrait"
                 data-category="portrait"
@@ -670,17 +789,6 @@
 
             </figure>
 
-
-            <!--
-                ADD MORE PHOTOS THE SAME WAY:
-
-                Photo10.jpg
-                Photo11.jpg
-                Photo12.jpg
-                Photo13.jpg
-                ...
-
-            -->
 
         </div>
 
@@ -702,77 +810,123 @@
 </section>
 
 
+
 <!-- ======================================================
      CINEMATIC FILMS
-======================================================= -->
+====================================================== -->
 
-<section class="films" id="films">
+<section
+    class="films"
+    id="films"
+>
 
     <div class="container">
 
+
         <div class="section-heading center">
-            <span class="eyebrow">CINEMATIC STORIES</span>
+
+            <span class="eyebrow">
+                CINEMATIC STORIES
+            </span>
 
             <h2>
-                Our <span>Films</span>
+
+                Our
+
+                <span>
+                    Films
+                </span>
+
             </h2>
+
         </div>
 
 
         <div class="video-grid">
 
-            <!-- VIDEO 1 -->
+
             <article class="video-card">
 
                 <video
                     src="videos/Video1.mp4"
                     preload="metadata"
                     playsinline
-                    controls>
+                    controls
+                >
+                    Your browser does not support video playback.
                 </video>
 
+
                 <div class="video-info">
-                    <small>RS FILMS</small>
-                    <h3>Wedding</h3>
+
+                    <small>
+                        RS FILMS
+                    </small>
+
+                    <h3>
+                        Wedding
+                    </h3>
+
                 </div>
 
             </article>
 
 
-            <!-- VIDEO 2 -->
+
             <article class="video-card">
 
                 <video
                     src="videos/Video2.mp4"
                     preload="metadata"
                     playsinline
-                    controls>
+                    controls
+                >
+                    Your browser does not support video playback.
                 </video>
 
+
                 <div class="video-info">
-                    <small>RS FILMS</small>
-                    <h3>Pre Wedding</h3>
+
+                    <small>
+                        RS FILMS
+                    </small>
+
+                    <h3>
+                        Pre Wedding
+                    </h3>
+
                 </div>
 
             </article>
 
 
-            <!-- VIDEO 3 -->
+
             <article class="video-card">
 
                 <video
                     src="videos/Video3.mp4"
                     preload="metadata"
                     playsinline
-                    controls>
+                    controls
+                >
+                    Your browser does not support video playback.
                 </video>
 
+
                 <div class="video-info">
-                    <small>RS FILMS</small>
-                    <h3>Cinematic Moments</h3>
+
+                    <small>
+                        RS FILMS
+                    </small>
+
+                    <h3>
+                        Cinematic Moments
+                    </h3>
+
                 </div>
 
             </article>
+
 
         </div>
 
@@ -780,9 +934,11 @@
 
 </section>
 
+
+
 <!-- ======================================================
      BOOKING
-======================================================= -->
+====================================================== -->
 
 <section
     class="section booking"
@@ -791,19 +947,30 @@
 
     <div class="container">
 
+
         <div class="booking-box">
 
 
+            <!-- BOOKING INFORMATION -->
+
             <div class="booking-info">
+
 
                 <p class="eyebrow">
                     BOOK YOUR DATE
                 </p>
 
+
                 <h2>
+
                     Let's create
-                    <span>your story.</span>
+
+                    <span>
+                        your story.
+                    </span>
+
                 </h2>
+
 
                 <p>
                     Send us your event details. We will check
@@ -813,29 +980,40 @@
 
                 <div class="booking-contact">
 
+
                     <a href="tel:08087767361">
                         08087767361
                     </a>
 
+
                     <a href="mailto:rushabhsancheti7215@gmail.com">
                         rushabhsancheti7215@gmail.com
                     </a>
+
 
                 </div>
 
             </div>
 
 
-            <!-- BOOKING FORM -->
 
-           <form
-    id="bookingForm"
-    action="#booking"
-    method="post"
-    autocomplete="on">
+            <!-- ==================================================
+                 BOOKING FORM
+            =================================================== -->
 
+            <form
+                id="bookingForm"
+                action="#booking"
+                method="post"
+                autocomplete="on"
+                novalidate
+            >
+
+
+                <!-- NAME + PHONE -->
 
                 <div class="form-row">
+
 
                     <div class="field">
 
@@ -855,6 +1033,7 @@
                     </div>
 
 
+
                     <div class="field">
 
                         <label for="phone">
@@ -862,21 +1041,27 @@
                         </label>
 
                         <input
-    id="phone"
-    name="phone"
-    type="tel"
-    inputmode="numeric"
-    autocomplete="tel"
-    placeholder="Phone number"
-    required
->
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            inputmode="tel"
+                            autocomplete="tel"
+                            placeholder="Phone number"
+                            maxlength="15"
+                            required
+                        >
 
                     </div>
+
 
                 </div>
 
 
+
+                <!-- LOCATION + DATE -->
+
                 <div class="form-row">
+
 
                     <div class="field">
 
@@ -889,10 +1074,12 @@
                             name="location"
                             type="text"
                             placeholder="City / location"
+                            autocomplete="address-level2"
                             required
                         >
 
                     </div>
+
 
 
                     <div class="field">
@@ -905,22 +1092,28 @@
                             id="date"
                             name="date"
                             type="date"
-                            year="year>2025"
                             required
                         >
 
                     </div>
 
+
                 </div>
 
 
+
+                <!-- FUNCTION + TIME -->
+
                 <div class="form-row">
 
+
                     <div class="field">
+
 
                         <label for="function">
                             Function *
                         </label>
+
 
                         <select
                             id="function"
@@ -928,59 +1121,83 @@
                             required
                         >
 
-                            <option value="">
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
                                 Select function
                             </option>
+
 
                             <option value="Wedding">
                                 Wedding
                             </option>
 
+
                             <option value="Pre-Wedding">
                                 Pre-Wedding
                             </option>
+
 
                             <option value="Engagement">
                                 Engagement
                             </option>
 
+
                             <option value="Birthday">
                                 Birthday
                             </option>
+
 
                             <option value="Portrait">
                                 Portrait
                             </option>
 
+
                             <option value="Other">
                                 Other
-                                </option>
-                        </select>
-                        
-                        <div id="otherEventbox" style="display: none;">
-                         <input
-                          name="OtherEvent"
-                            type="text"
-                            id="OtherEvent"
-                            placeholder="Enter event name"
-                            autocomplete="off"
-                            
-                    
-                            
-                          
-                            >
                             </option>
 
                         </select>
 
+
+                        <!-- OTHER EVENT -->
+
+                        <div
+                            id="otherEventbox"
+                            style="display:none;"
+                        >
+
+                            <label
+                                for="OtherEvent"
+                                class="sr-only"
+                            >
+                                Other event name
+                            </label>
+
+                            <input
+                                id="OtherEvent"
+                                name="OtherEvent"
+                                type="text"
+                                placeholder="Enter event name"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
                     </div>
+
 
 
                     <div class="field">
 
+
                         <label for="time">
                             Function Time *
                         </label>
+
 
                         <input
                             id="time"
@@ -991,41 +1208,59 @@
 
                     </div>
 
+
                 </div>
 
 
+
+                <!-- BUDGET -->
+
                 <div class="field">
+
 
                     <label for="budget">
                         Expected Budget
                     </label>
+
 
                     <input
                         id="budget"
                         name="budget"
                         type="number"
                         min="100"
+                        step="100"
+                        inputmode="numeric"
                         placeholder="Expected amount in ₹"
                     >
 
                 </div>
 
 
+
+                <!-- MESSAGE -->
+
                 <div class="field">
+
 
                     <label for="message">
                         Additional Information
                     </label>
 
+
                     <textarea
                         id="message"
                         name="message"
                         rows="5"
+                        maxlength="1000"
                         placeholder="Tell us about your event..."
                     ></textarea>
 
+
                 </div>
 
+
+
+                <!-- SUBMIT -->
 
                 <button
                     class="btn btn-red submit-btn"
@@ -1035,11 +1270,15 @@
                 </button>
 
 
+
+                <!-- RESPONSE -->
+
                 <p
                     id="bookingMessage"
                     class="booking-message"
                     aria-live="polite"
                 ></p>
+
 
             </form>
 
@@ -1050,33 +1289,43 @@
 </section>
 
 
+
 <!-- ======================================================
      CONTACT
-======================================================= -->
+====================================================== -->
 
-<section 
---black 
+<section
     class="section contact"
     id="contact"
 >
 
     <div class="container">
 
+
         <div class="section-heading center">
+
 
             <p class="eyebrow">
                 LET'S CONNECT
             </p>
 
+
             <h2>
+
                 Your memories
-                <span>matter.</span>
+
+                <span>
+                    matter.
+                </span>
+
             </h2>
 
         </div>
 
 
+
         <div class="social-links">
+
 
             <a
                 href="https://www.instagram.com/rushabh_sancheti_photography/"
@@ -1086,6 +1335,7 @@
                 Instagram
             </a>
 
+
             <a
                 href="https://www.facebook.com/rushabhsanchetiphotography/"
                 target="_blank"
@@ -1093,6 +1343,7 @@
             >
                 Facebook
             </a>
+
 
             <a
                 href="https://youtube.com/@rushabhsanchetirs"
@@ -1102,6 +1353,7 @@
                 YouTube
             </a>
 
+
             <a
                 href="https://x.com/RushabhSancheti"
                 target="_blank"
@@ -1110,20 +1362,26 @@
                 X
             </a>
 
+
         </div>
 
 
+
         <div class="contact-details">
+
 
             <a href="tel:08087767361">
                 08087767361
             </a>
 
+
             <a href="mailto:rushabhsancheti7215@gmail.com">
                 rushabhsancheti7215@gmail.com
             </a>
 
+
         </div>
+
 
     </div>
 
@@ -1133,13 +1391,15 @@
 </main>
 
 
+
 <!-- ======================================================
      FOOTER
-======================================================= -->
+====================================================== -->
 
 <footer class="footer">
 
     <div class="container footer-inner">
+
 
         <div>
 
@@ -1155,24 +1415,34 @@
 
 
         <p>
-            © <span id="year"></span>
+
+            ©
+
+            <span id="year">
+                2026
+            </span>
+
             RS Photography
+
         </p>
+
 
     </div>
 
 </footer>
 
 
+
 <!-- ======================================================
      IMAGE LIGHTBOX
-======================================================= -->
+====================================================== -->
 
 <div
     class="lightbox"
     id="lightbox"
     aria-hidden="true"
 >
+
 
     <button
         id="lightboxClose"
@@ -1183,6 +1453,7 @@
         ×
     </button>
 
+
     <button
         id="lightboxPrev"
         class="lightbox-prev"
@@ -1192,11 +1463,13 @@
         ‹
     </button>
 
+
     <img
         id="lightboxImage"
         src=""
         alt=""
     >
+
 
     <button
         id="lightboxNext"
@@ -1207,12 +1480,14 @@
         ›
     </button>
 
+
 </div>
+
 
 
 <!-- ======================================================
      BACK TO TOP
-======================================================= -->
+====================================================== -->
 
 <button
     id="topBtn"
@@ -1223,17 +1498,25 @@
     ↑
 </button>
 
- =====================================================
-     SUPABASE
-===================================================== -->
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ======================================================
+     SUPABASE
+====================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
+
 
 <script src="supabase-config.js"></script>
 
+
+<!-- MAIN JAVASCRIPT -->
+
 <script src="script.js"></script>
 
-</body>
-</html>
 
-```
+</body>
+
+</html>
