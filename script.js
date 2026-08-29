@@ -1,8 +1,7 @@
-```javascript
 /* =========================================================
    RS PHOTOGRAPHY
    CUSTOMER WEBSITE
-   MAIN JAVASCRIPT
+   CLEAN MAIN JAVASCRIPT
 ========================================================= */
 
 "use strict";
@@ -14,9 +13,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* -----------------------------------------------------
+    /* =====================================================
        ELEMENTS
-    ----------------------------------------------------- */
+    ===================================================== */
 
     const loader =
         document.getElementById("loader");
@@ -65,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       SIMPLE LOADER
+       SIMPLE PAGE LOADER
     ===================================================== */
 
     const hideLoader = () => {
@@ -76,23 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         loader.classList.add("hide");
 
-        document.body.classList.remove("no-scroll");
+        document.body.classList.remove(
+            "no-scroll"
+        );
 
         setTimeout(() => {
 
-            loader.remove();
+            if (loader) {
+                loader.remove();
+            }
 
         }, 600);
 
     };
 
-
-    /*
-       Hide after the page is ready.
-
-       The timeout is only a safety fallback.
-       We never keep the user trapped behind the loader.
-    */
 
     window.addEventListener(
         "load",
@@ -101,6 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 
+    /* Safety fallback */
+
     setTimeout(
         hideLoader,
         1800
@@ -108,88 +106,96 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       HEADER SCROLL EFFECT
+       SMART HEADER
+       DOWN = HIDE
+       UP = SHOW
     ===================================================== */
-/* =====================================================
-   SMART HEADER
-   Hide while scrolling DOWN
-   Show while scrolling UP
-===================================================== */
 
-let lastScrollY = window.scrollY;
-
-const updateHeader = () => {
-
-    if (!header) {
-        return;
-    }
-
-    const currentScrollY = window.scrollY;
+    let lastScrollY =
+        window.scrollY;
 
 
-    /* ---------------------------------------------
-       TOP OF PAGE
-    --------------------------------------------- */
+    const updateHeader = () => {
 
-    if (currentScrollY <= 20) {
-
-        header.classList.remove("scrolled");
-        header.classList.remove("header-hidden");
-
-        lastScrollY = currentScrollY;
-
-        return;
-    }
+        if (!header) {
+            return;
+        }
 
 
-    /* ---------------------------------------------
-       HEADER BACKGROUND
-    --------------------------------------------- */
-
-    if (currentScrollY > 50) {
-
-        header.classList.add("scrolled");
-
-    } else {
-
-        header.classList.remove("scrolled");
-
-    }
+        const currentScrollY =
+            window.scrollY;
 
 
-    /* ---------------------------------------------
-       SCROLL DIRECTION
-    --------------------------------------------- */
+        /* At top */
 
-    if (currentScrollY > lastScrollY) {
+        if (currentScrollY <= 20) {
 
-        /* Scrolling DOWN */
+            header.classList.remove(
+                "scrolled"
+            );
 
-        header.classList.add("header-hidden");
+            header.classList.remove(
+                "header-hidden"
+            );
 
-    } else if (currentScrollY < lastScrollY) {
+            lastScrollY =
+                currentScrollY;
 
-        /* Scrolling UP */
-
-        header.classList.remove("header-hidden");
-
-    }
-
-
-    lastScrollY = currentScrollY;
-
-};
+            return;
+        }
 
 
-/* Passive = smoother scrolling */
+        /* Header background */
 
-window.addEventListener(
-    "scroll",
-    updateHeader,
-    { passive: true }
-);
+        if (currentScrollY > 50) {
 
-updateHeader();
+            header.classList.add(
+                "scrolled"
+            );
+
+        } else {
+
+            header.classList.remove(
+                "scrolled"
+            );
+
+        }
+
+
+        /* Scroll direction */
+
+        if (currentScrollY > lastScrollY) {
+
+            header.classList.add(
+                "header-hidden"
+            );
+
+        } else if (
+            currentScrollY < lastScrollY
+        ) {
+
+            header.classList.remove(
+                "header-hidden"
+            );
+
+        }
+
+
+        lastScrollY =
+            currentScrollY;
+
+    };
+
+
+    window.addEventListener(
+        "scroll",
+        updateHeader,
+        { passive: true }
+    );
+
+
+    updateHeader();
+
 
     /* =====================================================
        MOBILE MENU
@@ -201,76 +207,94 @@ updateHeader();
             return;
         }
 
-        mobileMenu.classList.remove("open");
+
+        mobileMenu.classList.remove(
+            "open"
+        );
+
 
         menuBtn.setAttribute(
             "aria-expanded",
             "false"
         );
 
-        menuBtn.textContent = "☰";
+
+        menuBtn.textContent =
+            "☰";
 
     };
 
 
-    if (menuBtn && mobileMenu) {
+    if (
+        menuBtn &&
+        mobileMenu
+    ) {
 
         menuBtn.addEventListener(
             "click",
-            () => {
+            event => {
+
+                event.stopPropagation();
+
 
                 const isOpen =
-                    mobileMenu.classList.toggle("open");
+                    mobileMenu.classList.toggle(
+                        "open"
+                    );
+
 
                 menuBtn.setAttribute(
                     "aria-expanded",
                     String(isOpen)
                 );
 
+
                 menuBtn.textContent =
-                    isOpen ? "×" : "☰";
+                    isOpen
+                        ? "×"
+                        : "☰";
 
             }
         );
 
 
-        const mobileLinks =
-            mobileMenu.querySelectorAll("a");
+        mobileMenu
+            .querySelectorAll("a")
+            .forEach(link => {
 
+                link.addEventListener(
+                    "click",
+                    closeMobileMenu
+                );
 
-        mobileLinks.forEach(link => {
-
-            link.addEventListener(
-                "click",
-                closeMobileMenu
-            );
-
-        });
+            });
 
     }
 
 
     /* =====================================================
-       CLOSE MENU WHEN CLICKING OUTSIDE
+       CLOSE MOBILE MENU OUTSIDE
     ===================================================== */
 
     document.addEventListener(
         "click",
         event => {
 
-            if (!mobileMenu || !menuBtn) {
+            if (
+                !mobileMenu ||
+                !menuBtn
+            ) {
                 return;
             }
 
-            const clickedInsideMenu =
-                mobileMenu.contains(event.target);
-
-            const clickedButton =
-                menuBtn.contains(event.target);
 
             if (
-                !clickedInsideMenu &&
-                !clickedButton
+                !mobileMenu.contains(
+                    event.target
+                ) &&
+                !menuBtn.contains(
+                    event.target
+                )
             ) {
 
                 closeMobileMenu();
@@ -291,28 +315,35 @@ updateHeader();
         );
 
 
-    const setThemeIcon = () => {
+    const updateThemeIcon = () => {
 
         if (!themeBtn) {
             return;
         }
 
+
         themeBtn.textContent =
-            document.body.classList.contains("dark")
+            document.body.classList.contains(
+                "dark"
+            )
                 ? "☀"
                 : "☾";
 
     };
 
 
-    if (savedTheme === "dark") {
+    if (
+        savedTheme === "dark"
+    ) {
 
-        document.body.classList.add("dark");
+        document.body.classList.add(
+            "dark"
+        );
 
     }
 
 
-    setThemeIcon();
+    updateThemeIcon();
 
 
     if (themeBtn) {
@@ -322,7 +353,9 @@ updateHeader();
             () => {
 
                 const isDark =
-                    document.body.classList.toggle("dark");
+                    document.body.classList.toggle(
+                        "dark"
+                    );
 
 
                 localStorage.setItem(
@@ -333,7 +366,7 @@ updateHeader();
                 );
 
 
-                setThemeIcon();
+                updateThemeIcon();
 
             }
         );
@@ -358,10 +391,15 @@ updateHeader();
     ===================================================== */
 
     const filters =
-        document.querySelectorAll(".filter");
+        document.querySelectorAll(
+            ".filter"
+        );
+
 
     const galleryItems =
-        document.querySelectorAll(".gallery-item");
+        document.querySelectorAll(
+            ".gallery-item"
+        );
 
 
     filters.forEach(filter => {
@@ -370,13 +408,15 @@ updateHeader();
             "click",
             () => {
 
-                filters.forEach(item => {
+                filters.forEach(
+                    item => {
 
-                    item.classList.remove(
-                        "active"
-                    );
+                        item.classList.remove(
+                            "active"
+                        );
 
-                });
+                    }
+                );
 
 
                 filter.classList.add(
@@ -388,27 +428,30 @@ updateHeader();
                     filter.dataset.filter;
 
 
-                galleryItems.forEach(item => {
+                galleryItems.forEach(
+                    item => {
 
-                    const category =
-                        item.dataset.category;
+                        const category =
+                            item.dataset.category;
 
 
-                    if (
-                        selected === "all" ||
-                        selected === category
-                    ) {
+                        if (
+                            selected === "all" ||
+                            selected === category
+                        ) {
 
-                        item.style.display = "";
+                            item.style.display =
+                                "";
 
-                    } else {
+                        } else {
 
-                        item.style.display =
-                            "none";
+                            item.style.display =
+                                "none";
+
+                        }
 
                     }
-
-                });
+                );
 
             }
         );
@@ -417,7 +460,7 @@ updateHeader();
 
 
     /* =====================================================
-       GALLERY LIGHTBOX
+       LIGHTBOX
     ===================================================== */
 
     let galleryImages = [];
@@ -471,11 +514,19 @@ updateHeader();
         }
 
 
-        currentImageIndex = index;
+        currentImageIndex =
+            index;
 
 
         const image =
-            galleryImages[currentImageIndex];
+            galleryImages[
+                currentImageIndex
+            ];
+
+
+        if (!image) {
+            return;
+        }
 
 
         lightboxImage.src =
@@ -483,15 +534,20 @@ updateHeader();
 
 
         lightboxImage.alt =
-            image.alt || "RS Photography";
+            image.alt ||
+            "RS Photography";
 
 
-        lightbox.classList.add("open");
+        lightbox.classList.add(
+            "open"
+        );
+
 
         lightbox.setAttribute(
             "aria-hidden",
             "false"
         );
+
 
         document.body.classList.add(
             "no-scroll"
@@ -511,10 +567,12 @@ updateHeader();
             "open"
         );
 
+
         lightbox.setAttribute(
             "aria-hidden",
             "true"
         );
+
 
         document.body.classList.remove(
             "no-scroll"
@@ -534,7 +592,9 @@ updateHeader();
         (item, index) => {
 
             const image =
-                item.querySelector("img");
+                item.querySelector(
+                    "img"
+                );
 
 
             if (!image) {
@@ -546,7 +606,9 @@ updateHeader();
                 "click",
                 () => {
 
-                    showLightboxImage(index);
+                    showLightboxImage(
+                        index
+                    );
 
                 }
             );
@@ -594,6 +656,7 @@ updateHeader();
 
                 event.stopPropagation();
 
+
                 showLightboxImage(
                     currentImageIndex - 1
                 );
@@ -612,6 +675,7 @@ updateHeader();
 
                 event.stopPropagation();
 
+
                 showLightboxImage(
                     currentImageIndex + 1
                 );
@@ -623,7 +687,7 @@ updateHeader();
 
 
     /* =====================================================
-       LIGHTBOX KEYBOARD CONTROLS
+       LIGHTBOX KEYBOARD
     ===================================================== */
 
     document.addEventListener(
@@ -632,7 +696,9 @@ updateHeader();
 
             if (
                 !lightbox ||
-                !lightbox.classList.contains("open")
+                !lightbox.classList.contains(
+                    "open"
+                )
             ) {
 
                 return;
@@ -640,14 +706,20 @@ updateHeader();
             }
 
 
-            if (event.key === "Escape") {
+            if (
+                event.key ===
+                "Escape"
+            ) {
 
                 closeLightbox();
 
             }
 
 
-            if (event.key === "ArrowLeft") {
+            if (
+                event.key ===
+                "ArrowLeft"
+            ) {
 
                 showLightboxImage(
                     currentImageIndex - 1
@@ -656,7 +728,10 @@ updateHeader();
             }
 
 
-            if (event.key === "ArrowRight") {
+            if (
+                event.key ===
+                "ArrowRight"
+            ) {
 
                 showLightboxImage(
                     currentImageIndex + 1
@@ -669,7 +744,7 @@ updateHeader();
 
 
     /* =====================================================
-       VIDEO CONTROLS
+       VIDEO PLAYER
     ===================================================== */
 
     const videoCards =
@@ -678,17 +753,74 @@ updateHeader();
         );
 
 
+    const videos =
+        document.querySelectorAll(
+            ".video-card video"
+        );
+
+
+    videos.forEach(video => {
+
+        video.addEventListener(
+            "play",
+            () => {
+
+                videos.forEach(
+                    otherVideo => {
+
+                        if (
+                            otherVideo !==
+                            video
+                        ) {
+
+                            otherVideo.pause();
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        video.addEventListener(
+            "error",
+            () => {
+
+                console.error(
+                    "Video could not load:",
+                    video.currentSrc ||
+                    video.src
+                );
+
+            }
+        );
+
+    });
+
+
     videoCards.forEach(card => {
 
         const video =
-            card.querySelector("video");
+            card.querySelector(
+                "video"
+            );
+
 
         const playButton =
-            card.querySelector(".play-btn");
+            card.querySelector(
+                ".play-btn"
+            );
 
 
-        if (!video || !playButton) {
+        if (
+            !video ||
+            !playButton
+        ) {
+
             return;
+
         }
 
 
@@ -713,34 +845,29 @@ updateHeader();
 
             if (video.paused) {
 
-                /*
-                   Stop every other video first.
-                */
-
-                document
-                    .querySelectorAll(
-                        ".video-card video"
-                    )
-                    .forEach(otherVideo => {
+                videos.forEach(
+                    otherVideo => {
 
                         if (
-                            otherVideo !== video
+                            otherVideo !==
+                            video
                         ) {
 
                             otherVideo.pause();
 
                         }
 
-                    });
+                    }
+                );
 
 
                 video.play()
-                    .catch(() => {
+                    .catch(error => {
 
-                        /*
-                           Browser may block autoplay.
-                           User interaction normally fixes it.
-                        */
+                        console.error(
+                            "Video play failed:",
+                            error
+                        );
 
                     });
 
@@ -789,51 +916,10 @@ updateHeader();
         updateButton();
 
     });
-    /* =====================================================
-   VIDEO PLAYER
-===================================================== */
-
-const videos =
-    document.querySelectorAll(
-        ".video-card video"
-    );
-
-
-videos.forEach(video => {
-
-    video.addEventListener(
-        "play",
-        () => {
-
-            videos.forEach(otherVideo => {
-
-                if (otherVideo !== video) {
-                    otherVideo.pause();
-                }
-
-            });
-
-        }
-    );
-
-
-    video.addEventListener(
-        "error",
-        () => {
-
-            console.error(
-                "Video could not be loaded:",
-                video.currentSrc || video.src
-            );
-
-        }
-    );
-
-});
 
 
     /* =====================================================
-       LOAD MORE PHOTOS
+       LOAD MORE
     ===================================================== */
 
     if (loadMoreBtn) {
@@ -842,18 +928,13 @@ videos.forEach(video => {
             "click",
             () => {
 
-                /*
-                   Future Supabase gallery loading
-                   will be connected here.
-
-                   For now the existing local gallery
-                   is already visible.
-                */
-
                 loadMoreBtn.textContent =
                     "More Photos Coming Soon";
 
-                loadMoreBtn.disabled = true;
+
+                loadMoreBtn.disabled =
+                    true;
+
 
                 loadMoreBtn.style.opacity =
                     "0.6";
@@ -866,218 +947,357 @@ videos.forEach(video => {
 
     /* =====================================================
        BOOKING FORM
+       CUSTOMER → SUPABASE
     ===================================================== */
 
-  /* =====================================================
-   BOOKING FORM → SUPABASE
-===================================================== */
+    if (bookingForm) {
 
-if (bookingForm) {
+        bookingForm.addEventListener(
+            "submit",
+            async event => {
 
-    bookingForm.addEventListener(
-        "submit",
-        async event => {
+                /*
+                   IMPORTANT
 
-            event.preventDefault();
+                   Stop the browser from doing:
 
+                   website/?name=...&phone=...
 
-            if (!bookingMessage) {
-                return;
-            }
+                   Instead JavaScript sends
+                   the data directly to Supabase.
+                */
 
+                event.preventDefault();
 
-            /* ---------------------------------------------
-               SHOW SENDING STATE
-            --------------------------------------------- */
-
-            bookingMessage.textContent =
-                "Sending your booking...";
-
-            bookingMessage.className =
-                "booking-message";
+                event.stopPropagation();
 
 
-            /* ---------------------------------------------
-               COLLECT FORM DATA
-            --------------------------------------------- */
+                /* -----------------------------------------
+                   MESSAGE ELEMENT
+                ----------------------------------------- */
 
-            const formData =
-                new FormData(bookingForm);
+                const showMessage =
+                    (
+                        text,
+                        type = ""
+                    ) => {
 
-
-            const customerName =
-                String(
-                    formData.get("name") || ""
-                ).trim();
-
-
-            const phone =
-                String(
-                    formData.get("phone") || ""
-                ).trim();
+                        if (!bookingMessage) {
+                            return;
+                        }
 
 
-            const location =
-                String(
-                    formData.get("location") || ""
-                ).trim();
+                        bookingMessage.textContent =
+                            text;
 
 
-            const bookingDate =
-                String(
-                    formData.get("date") || ""
-                ).trim();
+                        bookingMessage.className =
+                            "booking-message";
 
 
-            const functionType =
-                String(
-                    formData.get("function") || ""
-                ).trim();
+                        if (type) {
+
+                            bookingMessage.classList.add(
+                                type
+                            );
+
+                        }
+
+                    };
 
 
-            const bookingTime =
-                String(
-                    formData.get("time") || ""
-                ).trim();
+                /* -----------------------------------------
+                   SUPABASE CLIENT CHECK
+                ----------------------------------------- */
 
+                if (
+                    typeof supabaseClient ===
+                    "undefined"
+                ) {
 
-            const expectedMoneyValue =
-                String(
-                    formData.get(
-                        "expected_money"
-                    ) || ""
-                ).trim();
-
-
-            const notes =
-                String(
-                    formData.get("notes") || ""
-                ).trim();
-
-
-            /* ---------------------------------------------
-               VALIDATION
-            --------------------------------------------- */
-
-            if (
-                !customerName ||
-                !phone ||
-                !location ||
-                !bookingDate ||
-                !functionType ||
-                !bookingTime
-            ) {
-
-                bookingMessage.textContent =
-                    "Please fill in all required fields.";
-
-                bookingMessage.className =
-                    "booking-message error";
-
-                return;
-
-            }
-
-
-            /* ---------------------------------------------
-               PHONE VALIDATION
-            --------------------------------------------- */
-
-            const phoneDigits =
-                phone.replace(
-                    /\D/g,
-                    ""
-                );
-
-
-            if (
-                phoneDigits.length < 8 ||
-                phoneDigits.length > 15
-            ) {
-
-                bookingMessage.textContent =
-                    "Please enter a valid phone number.";
-
-                bookingMessage.className =
-                    "booking-message error";
-
-                return;
-
-            }
-
-
-            /* ---------------------------------------------
-               EXPECTED MONEY
-
-               Empty = null
-               Otherwise convert to number.
-            --------------------------------------------- */
-
-            let expectedMoney = null;
-
-
-            if (expectedMoneyValue !== "") {
-
-                expectedMoney =
-                    Number(
-                        expectedMoneyValue
+                    console.error(
+                        "supabaseClient is undefined."
                     );
 
 
-                if (
-                    !Number.isFinite(
-                        expectedMoney
-                    ) ||
-                    expectedMoney < 0
-                ) {
+                    showMessage(
+                        "Database connection is not available.",
+                        "error"
+                    );
 
-                    bookingMessage.textContent =
-                        "Please enter a valid expected amount.";
-
-                    bookingMessage.className =
-                        "booking-message error";
 
                     return;
 
                 }
 
-            }
+
+                /* -----------------------------------------
+                   FORM DATA
+                ----------------------------------------- */
+
+                const formData =
+                    new FormData(
+                        bookingForm
+                    );
 
 
-            /* ---------------------------------------------
-               SUPABASE CHECK
-            --------------------------------------------- */
+                const customerName =
+                    String(
+                        formData.get(
+                            "name"
+                        ) || ""
+                    ).trim();
 
-            if (
-                typeof supabaseClient ===
-                "undefined"
-            ) {
 
-                bookingMessage.textContent =
-                    "Database connection is not available.";
+                const phone =
+                    String(
+                        formData.get(
+                            "phone"
+                        ) || ""
+                    ).trim();
 
-                bookingMessage.className =
-                    "booking-message error";
 
-                console.error(
-                    "supabaseClient is undefined."
+                const location =
+                    String(
+                        formData.get(
+                            "location"
+                        ) || ""
+                    ).trim();
+
+
+                const bookingDate =
+                    String(
+                        formData.get(
+                            "date"
+                        ) || ""
+                    ).trim();
+
+
+                const functionType =
+                    String(
+                        formData.get(
+                            "function"
+                        ) || ""
+                    ).trim();
+
+
+                /*
+                   Support BOTH names:
+
+                   OtherEvent
+                   other_event
+                */
+
+                const otherEvent =
+                    String(
+                        formData.get(
+                            "OtherEvent"
+                        ) ||
+                        formData.get(
+                            "other_event"
+                        ) ||
+                        ""
+                    ).trim();
+
+
+                const bookingTime =
+                    String(
+                        formData.get(
+                            "time"
+                        ) || ""
+                    ).trim();
+
+
+                /*
+                   Support BOTH:
+
+                   budget
+                   expected_money
+                */
+
+                const budgetRaw =
+                    String(
+                        formData.get(
+                            "budget"
+                        ) ||
+                        formData.get(
+                            "expected_money"
+                        ) ||
+                        ""
+                    ).trim();
+
+
+                /*
+                   Support BOTH:
+
+                   message
+                   notes
+                */
+
+                const message =
+                    String(
+                        formData.get(
+                            "message"
+                        ) ||
+                        formData.get(
+                            "notes"
+                        ) ||
+                        ""
+                    ).trim();
+
+
+                /* -----------------------------------------
+                   FINAL FUNCTION
+                ----------------------------------------- */
+
+                const finalFunction =
+                    functionType === "Other"
+                        ? otherEvent
+                        : functionType;
+
+
+                /* -----------------------------------------
+                   VALIDATION
+                ----------------------------------------- */
+
+                if (
+                    !customerName ||
+                    !phone ||
+                    !location ||
+                    !bookingDate ||
+                    !finalFunction ||
+                    !bookingTime
+                ) {
+
+                    showMessage(
+                        "Please fill in all required fields.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                /* -----------------------------------------
+                   PHONE VALIDATION
+                ----------------------------------------- */
+
+                const phoneDigits =
+                    phone.replace(
+                        /\D/g,
+                        ""
+                    );
+
+
+                if (
+                    phoneDigits.length < 8 ||
+                    phoneDigits.length > 15
+                ) {
+
+                    showMessage(
+                        "Please enter a valid phone number.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                /* -----------------------------------------
+                   BUDGET
+                ----------------------------------------- */
+
+                let expectedMoney =
+                    null;
+
+
+                if (
+                    budgetRaw !== ""
+                ) {
+
+                    expectedMoney =
+                        Number(
+                            budgetRaw
+                        );
+
+
+                    if (
+                        !Number.isFinite(
+                            expectedMoney
+                        ) ||
+                        expectedMoney < 0
+                    ) {
+
+                        showMessage(
+                            "Please enter a valid expected amount.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+                }
+
+
+                /* -----------------------------------------
+                   SUBMIT BUTTON
+                ----------------------------------------- */
+
+                const submitButton =
+                    bookingForm.querySelector(
+                        'button[type="submit"], input[type="submit"]'
+                    );
+
+
+                const originalButtonText =
+                    submitButton
+                        ? (
+                            submitButton.textContent ||
+                            "Submit"
+                        )
+                        : "";
+
+
+                if (submitButton) {
+
+                    submitButton.disabled =
+                        true;
+
+
+                    if (
+                        submitButton.tagName ===
+                        "INPUT"
+                    ) {
+
+                        submitButton.value =
+                            "Sending...";
+
+                    } else {
+
+                        submitButton.textContent =
+                            "Sending...";
+
+                    }
+
+                }
+
+
+                showMessage(
+                    "Sending your booking..."
                 );
 
-                return;
 
-            }
+                /* -----------------------------------------
+                   DATABASE OBJECT
+                ----------------------------------------- */
 
-
-            /* ---------------------------------------------
-               CREATE BOOKING
-            --------------------------------------------- */
-
-            const {
-                data,
-                error
-            } = await supabaseClient
-                .from("orders")
-                .insert({
+                const booking = {
 
                     customer_name:
                         customerName,
@@ -1095,68 +1315,112 @@ if (bookingForm) {
                         bookingTime,
 
                     function_type:
-                        functionType,
+                        finalFunction,
 
                     expected_money:
                         expectedMoney,
 
                     notes:
-                        notes || null,
+                        message || null,
 
                     status:
                         "pending"
 
-                })
-                .select()
-                .single();
+                };
 
 
-            /* ---------------------------------------------
-               HANDLE DATABASE ERROR
-            --------------------------------------------- */
-
-            if (error) {
-
-                console.error(
-                    "Booking error:",
-                    error
+                console.log(
+                    "RS Photography booking:",
+                    booking
                 );
 
 
-                bookingMessage.textContent =
-                    "We could not submit the booking. Please try again.";
+                /* -----------------------------------------
+                   SEND TO SUPABASE
+                ----------------------------------------- */
 
-                bookingMessage.className =
-                    "booking-message error";
+                const {
+                    error
+                } =
+                    await supabaseClient
+                        .from("orders")
+                        .insert(
+                            booking
+                        );
 
-                return;
+
+                /* -----------------------------------------
+                   DATABASE ERROR
+                ----------------------------------------- */
+
+                if (error) {
+
+                    console.error(
+                        "SUPABASE BOOKING ERROR:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "Booking could not be submitted. Please try again.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                /* -----------------------------------------
+                   SUCCESS
+                ----------------------------------------- */
+
+                console.log(
+                    "Booking successfully saved."
+                );
+
+
+                showMessage(
+                    "Booking request submitted successfully.",
+                    "success"
+                );
+
+
+                bookingForm.reset();
+
+
+                /* -----------------------------------------
+                   RESTORE BUTTON
+                ----------------------------------------- */
+
+                if (submitButton) {
+
+                    submitButton.disabled =
+                        false;
+
+
+                    if (
+                        submitButton.tagName ===
+                        "INPUT"
+                    ) {
+
+                        submitButton.value =
+                            originalButtonText;
+
+                    } else {
+
+                        submitButton.textContent =
+                            originalButtonText;
+
+                    }
+
+                }
 
             }
+        );
 
-
-            /* ---------------------------------------------
-               SUCCESS
-            --------------------------------------------- */
-
-            console.log(
-                "Booking created:",
-                data
-            );
-
-
-            bookingMessage.textContent =
-                "Booking request submitted successfully.";
-
-            bookingMessage.className =
-                "booking-message success";
-
-
-            bookingForm.reset();
-
-        }
-    );
-
-}
+    }
 
 
     /* =====================================================
@@ -1170,13 +1434,19 @@ if (bookingForm) {
         }
 
 
-        if (window.scrollY > 500) {
+        if (
+            window.scrollY > 500
+        ) {
 
-            topBtn.classList.add("show");
+            topBtn.classList.add(
+                "show"
+            );
 
         } else {
 
-            topBtn.classList.remove("show");
+            topBtn.classList.remove(
+                "show"
+            );
 
         }
 
@@ -1211,34 +1481,11 @@ if (bookingForm) {
 
 
     /* =====================================================
-       CLOSE LIGHTBOX WITH BACK BUTTON
-    ===================================================== */
-
-    window.addEventListener(
-        "popstate",
-        () => {
-
-            if (
-                lightbox &&
-                lightbox.classList.contains("open")
-            ) {
-
-                closeLightbox();
-
-            }
-
-        }
-    );
-
-
-    /* =====================================================
-       PREVENT EMPTY IMAGE ERRORS
+       IMAGE ERROR HANDLING
     ===================================================== */
 
     document
-        .querySelectorAll(
-            "img"
-        )
+        .querySelectorAll("img")
         .forEach(image => {
 
             image.addEventListener(
@@ -1256,55 +1503,34 @@ if (bookingForm) {
 
 
     /* =====================================================
-       FINISHED INITIALIZATION
+       ESCAPE LIGHTBOX
+    ===================================================== */
+
+    window.addEventListener(
+        "popstate",
+        () => {
+
+            if (
+                lightbox &&
+                lightbox.classList.contains(
+                    "open"
+                )
+            ) {
+
+                closeLightbox();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       WEBSITE READY
     ===================================================== */
 
     console.log(
-        "RS Photography website initialized."
+        "RS Photography website initialized successfully."
     );
 
 });
-```
-/* =====================================================
-   SUPABASE CONNECTION TEST
-===================================================== */
-
-async function testSupabaseConnection() {
-
-    if (!supabaseClient) {
-
-        console.error(
-            "Supabase client was not created."
-        );
-
-        return;
-
-    }
-
-    const { data, error } =
-        await supabaseClient
-            .from("orders")
-            .select("id")
-            .limit(1);
-
-
-    if (error) {
-
-        console.error(
-            "Supabase connection/database error:",
-            error
-        );
-
-        return;
-
-    }
-
-
-    console.log(
-        "RS Photography Supabase connection working.",
-        data
-    );
-}
-
-
-testSupabaseConnection();
